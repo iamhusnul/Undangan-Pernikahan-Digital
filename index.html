@@ -872,6 +872,12 @@
             </button>
         </div>
 
+        <!-- FLOATING GIFT ICON -->
+        <div class="floating-gift-container" aria-hidden="true">
+            <div class="floating-gift-icon">
+                <i class="fas fa-gift"></i>
+            </div>
+        </div>
 
         <!-- ======================================
             MODAL / LAYER SECTION WEDDING GIFT
@@ -879,8 +885,14 @@
         <div id="giftModal" class="gift-modal-overlay">
             <div class="gift-modal-content">
                 
-                <!-- Tombol Close (X) -->
-                <button class="gift-close-btn" onclick="closeGiftModal()">&times;</button>
+                 <!-- TOMBOL CLOSE -->
+                <button
+                    class="gift-close-btn"
+                    onclick="closeGiftModal()"
+                    aria-label="Tutup wedding gift"
+                    type="button">
+                    <span>&times;</span>
+                </button>
 
                 <!-- Section Wedding Gift Asli Anda -->
                 <section class="gift section">

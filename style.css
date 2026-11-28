@@ -2635,6 +2635,245 @@ footer small {
 }
 
 
+/* ==========================================
+   FLOATING GIFT - FIXED LEFT BOTTOM
+========================================== */
+
+.floating-gift-btn {
+    position: fixed;
+    left: 20px;
+    bottom: 22px;
+
+    width: 58px;
+    height: 58px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: linear-gradient(135deg, #e5c45a, #b8860b);
+    color: #ffffff;
+
+    border: 2px solid rgba(255, 255, 255, 0.85);
+    border-radius: 50%;
+
+    font-size: 25px;
+
+    cursor: pointer;
+    z-index: 9999;
+
+    box-shadow:
+        0 4px 15px rgba(184, 134, 11, 0.35),
+        0 0 0 5px rgba(212, 175, 55, 0.10);
+
+    /* Animasi mengambang */
+    animation: floatingGift 2.5s ease-in-out infinite;
+
+    transition:
+        background 0.3s ease,
+        box-shadow 0.3s ease,
+        transform 0.3s ease;
+}
+
+
+/* Animasi melayang naik turun */
+@keyframes floatingGift {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+
+/* Efek ketika mouse diarahkan */
+.floating-gift-btn:hover {
+    background: linear-gradient(135deg, #f1d879, #c99b18);
+
+    box-shadow:
+        0 7px 22px rgba(184, 134, 11, 0.45),
+        0 0 0 7px rgba(212, 175, 55, 0.15);
+
+    animation-play-state: paused;
+    transform: scale(1.1);
+}
+
+
+/* Ketika tombol ditekan */
+.floating-gift-btn:active {
+    transform: scale(0.95);
+}
+
+
+/* Responsive untuk HP */
+@media (max-width: 576px) {
+    .floating-gift-btn {
+        left: 15px;
+        bottom: 18px;
+
+        width: 50px;
+        height: 50px;
+
+        font-size: 22px;
+    }
+}
+
+
+/* Accessibility: kurangi animasi bagi pengguna yang mengaturnya */
+@media (prefers-reduced-motion: reduce) {
+    .floating-gift-btn {
+        animation: none;
+    }
+}
+
+/* Highlight tombol setelah floating gift diklik */
+.btn-open-gift.gift-highlight {
+    animation: giftButtonHighlight 1.5s ease-in-out 2;
+}
+
+@keyframes giftButtonHighlight {
+    0%, 100% {
+        box-shadow: 0 4px 15px rgba(184, 134, 11, 0.25);
+        transform: scale(1);
+    }
+
+    50% {
+        box-shadow: 0 0 25px rgba(212, 175, 55, 0.75);
+        transform: scale(1.06);
+    }
+}
+
+
+/* ==========================================
+   TOMBOL KIRIM HADIAH
+========================================== */
+
+.btn-open-gift {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    padding: 14px 24px;
+
+    background: linear-gradient(135deg, #d4af37, #b8860b);
+    color: #ffffff;
+
+    border: 1px solid #c49a25;
+    border-radius: 50px;
+
+    font-size: 15px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    box-shadow: 0 4px 15px rgba(184, 134, 11, 0.25);
+
+    transition: all 0.3s ease;
+}
+
+.btn-open-gift i {
+    font-size: 18px;
+}
+
+.btn-open-gift:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 7px 20px rgba(184, 134, 11, 0.35);
+    background: linear-gradient(135deg, #e5c454, #c99b18);
+}
+
+
+/* CLOSE BUTTON WEDDING GIFT MODAL */
+.gift-close-btn {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+
+    width: 45px;
+    height: 45px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #ffffff;
+    color: #222222;
+
+    border: 2px solid #d4af37;
+    border-radius: 50%;
+
+    font-size: 32px;
+    font-weight: bold;
+    line-height: 1;
+
+    cursor: pointer;
+    z-index: 10010;
+
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.2);
+
+    transition: 0.3s ease;
+}
+
+.gift-close-btn:hover {
+    background: #d4af37;
+    color: white;
+    transform: rotate(90deg);
+}
+
+/* ==========================================
+   MOBILE RESPONSIVE
+========================================== */
+
+@media (max-width: 576px) {
+
+    .floating-gift-container {
+        left: 14px;
+        bottom: 14px;
+        width: 50px;
+        height: 50px;
+    }
+
+    .floating-gift-icon {
+        left: 14px;
+        width: 50px;
+        height: 50px;
+        font-size: 22px;
+    }
+
+    .btn-open-gift {
+        padding: 12px 20px;
+        font-size: 14px;
+    }
+
+    .gift-close-btn {
+        width: 42px;
+        height: 42px;
+        top: 10px;
+        right: 10px;
+        font-size: 29px;
+    }
+}
+
+
+/* ==========================================
+   REDUCE MOTION ACCESSIBILITY
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    .floating-gift-icon {
+        animation: none;
+        display: none;
+    }
+
+    .btn-open-gift,
+    .gift-close-btn {
+        transition: none;
+    }
+}
+
+
 /* =========================================
    GLOBAL BACKGROUND OVERLAY
 ========================================= */

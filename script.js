@@ -664,6 +664,40 @@ if (scrollButton) {
 
 }
 
+/* ==========================================
+   FLOATING GIFT BUTTON
+   Klik untuk menuju tombol Kirim Hadiah
+========================================== */
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const floatingGiftBtn = document.getElementById("floatingGiftBtn");
+    const weddingGiftTrigger = document.getElementById("weddingGiftTrigger");
+
+    if (!floatingGiftBtn || !weddingGiftTrigger) return;
+
+    floatingGiftBtn.addEventListener("click", function () {
+
+        // Scroll halus menuju tombol Kirim Hadiah
+        weddingGiftTrigger.scrollIntoView({
+            behavior: "smooth",
+            block: "center"
+        });
+
+        // Beri efek highlight pada tombol tujuan
+        const mainGiftBtn = weddingGiftTrigger.querySelector(".btn-open-gift");
+
+        if (mainGiftBtn) {
+            mainGiftBtn.classList.add("gift-highlight");
+
+            setTimeout(function () {
+                mainGiftBtn.classList.remove("gift-highlight");
+            }, 1800);
+        }
+
+    });
+
+});
 /* =========================================
    BACKGROUND PARALLAX
 ========================================= */
