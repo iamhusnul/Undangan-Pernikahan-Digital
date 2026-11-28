@@ -865,20 +865,24 @@
        <!-- ======================================
      TOMBOL / ICON GIFT (UNTUK DI HALAMAN UTAMA)
      ======================================= -->
-        <div class="wedding-gift-trigger text-center my-4">
+        <div class="wedding-gift-trigger text-center my-4" id="weddingGiftTrigger">
             <button class="btn-open-gift" onclick="openGiftModal()">
                 <i class="fas fa-gift"></i> <!-- Menggunakan FontAwesome untuk icon kado -->
                 <span>Kirim Hadiah Pernikahan</span>
             </button>
         </div>
 
-        <!-- FLOATING GIFT ICON -->
-        <div class="floating-gift-container" aria-hidden="true">
-            <div class="floating-gift-icon">
-                <i class="fas fa-gift"></i>
-            </div>
-        </div>
+        <!-- FLOATING GIFT BUTTON -->
+        <button
+            id="floatingGiftBtn"
+            class="floating-gift-btn"
+            aria-label="Lihat tombol kirim hadiah pernikahan"
+            title="Kirim Hadiah Pernikahan"
+            type="button">
 
+            <i class="fas fa-gift"></i>
+        </button>
+        
         <!-- ======================================
             MODAL / LAYER SECTION WEDDING GIFT
             ======================================= -->
