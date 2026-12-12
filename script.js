@@ -405,7 +405,7 @@ const showAllButton = document.getElementById('showAllWishes');
 let allWishes = [];
 let showAllWishes = false;
 
-const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyzWted6EXS85swmnQpSgd9xjuV8xdpeDlLFFtt2Fk8BNyhtxJddEcPf5dThc3O287uLw/exec';
+const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxE1P2E20M9ERaNT_CC3VqrngQqWIYBcK0J5jG4y3LkFL3LN6vL7_5psXyqYhcrI8MupA/exec';
 
 // Membuat tampilan ucapan
 function renderWishes() {
