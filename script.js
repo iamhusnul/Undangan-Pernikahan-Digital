@@ -359,13 +359,6 @@ Terima kasih.`;
 document.addEventListener('DOMContentLoaded', () => {
 
     // ==========================================
-    // 1. KONFIGURASI BACKEND (GOOGLE APPS SCRIPT)
-    // ==========================================
-    // Ganti URL di bawah ini dengan URL Web App dari Google Apps Script kamu
-    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyzWted6EXS85swmnQpSgd9xjuV8xdpeDlLFFtt2Fk8BNyhtxJddEcPf5dThc3O287uLw/exec';
-
-
-    // ==========================================
     // 2. PENANGANAN FORM RSVP
     // ==========================================
     const rsvpForm = document.getElementById('rsvpForm');
@@ -404,45 +397,139 @@ document.addEventListener('DOMContentLoaded', () => {
     // ==========================================
     // 3. PENANGANAN FORM UCAPAN & DOA (WISHES)
     // ==========================================
-    const wishForm = document.getElementById('wishForm');
-    const wishList = document.getElementById('wishList');
+    
+const wishForm = document.getElementById('wishForm');
+const wishList = document.getElementById('wishList');
+const showAllButton = document.getElementById('showAllWishes');
 
-    if (wishForm) {
-        wishForm.addEventListener('submit', function(event) {
-            event.preventDefault();
+let allWishes = [];
+let showAllWishes = false;
 
-            const nameInput = document.getElementById('wishName').value;
-            const textInput = document.getElementById('wishText').value;
+const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyzWted6EXS85swmnQpSgd9xjuV8xdpeDlLFFtt2Fk8BNyhtxJddEcPf5dThc3O287uLw/exec';
 
-            // Send data to Google Sheets (Backend)
-            const payload = {
-                action: 'addWish',
-                name: nameInput,
-                text: textInput
-            };
+// Membuat tampilan ucapan
+function renderWishes() {
+    wishList.innerHTML = '';
 
-            fetch(SCRIPT_URL, {
-                method: 'POST',
-                mode: 'no-cors',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(payload)
-            })
-            .catch(error => console.error('Error Wishes:', error));
+    const displayedWishes = showAllWishes
+        ? allWishes
+        : allWishes.slice(0, 4);
 
-            // Render ucapan baru ke halaman web (Frontend)
-            if (wishList) {
-                const wish = document.createElement('div');
-                wish.className = 'wish-item';
-                wish.innerHTML = `
-                    <strong>${escapeHTML(nameInput)}</strong>
-                    <p>${escapeHTML(textInput)}</p>
-                `;
-                wishList.prepend(wish);
-            }
+    displayedWishes.forEach(item => {
+        const wish = document.createElement('div');
+        wish.className = 'wish-item';
+
+        const name = document.createElement('strong');
+        name.textContent = item.name;
+
+        const message = document.createElement('p');
+        message.textContent = item.text;
+
+        wish.appendChild(name);
+        wish.appendChild(message);
+
+        wishList.appendChild(wish);
+    });
+
+    if (allWishes.length > 4) {
+        showAllButton.style.display = 'block';
+        showAllButton.textContent = showAllWishes
+            ? 'Tampilkan Lebih Sedikit'
+            : 'Lihat Semua Ucapan';
+    } else {
+        showAllButton.style.display = 'none';
+    }
+}
+
+// Mengambil ucapan dari Google Sheets
+function loadWishes() {
+    window.handleWishesResponse = function(data) {
+        allWishes = Array.isArray(data) ? data : [];
+        renderWishes();
+    };
+
+    const oldScript = document.getElementById('wishesLoader');
+    if (oldScript) oldScript.remove();
+
+    const script = document.createElement('script');
+    script.id = 'wishesLoader';
+    script.src = SCRIPT_URL + '?callback=handleWishesResponse';
+    script.onerror = function() {
+        wishList.textContent = 'Ucapan belum dapat dimuat. Silakan coba muat ulang halaman.';
+    };
+
+    document.body.appendChild(script);
+}
+
+// Tombol Lihat Semua
+if (showAllButton) {
+    showAllButton.addEventListener('click', function() {
+        showAllWishes = !showAllWishes;
+        renderWishes();
+    });
+}
+
+// Kirim ucapan baru
+if (wishForm) {
+    wishForm.addEventListener('submit', function(event) {
+        event.preventDefault();
+
+        const nameInput = document.getElementById('wishName');
+        const textInput = document.getElementById('wishText');
+
+        const name = nameInput.value.trim();
+        const message = textInput.value.trim();
+
+        if (!name || !message) return;
+
+        const submitButton = wishForm.querySelector('button[type="submit"]');
+        submitButton.disabled = true;
+        submitButton.textContent = 'Mengirim...';
+
+        const payload = {
+            action: 'addWish',
+            name: name,
+            text: message
+        };
+
+        fetch(SCRIPT_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: {
+                'Content-Type': 'text/plain;charset=utf-8'
+            },
+            body: JSON.stringify(payload)
+        })
+        .then(() => {
+            // Tampilkan ucapan secara langsung di halaman
+            allWishes.unshift({
+                name: name,
+                text: message
+            });
+
+            showAllWishes = false;
+            renderWishes();
 
             wishForm.reset();
+
+            submitButton.textContent = 'Ucapan Terkirim';
+        })
+        .catch(error => {
+            console.error('Error Wishes:', error);
+            submitButton.textContent = 'Gagal Mengirim';
+        })
+        .finally(() => {
+            setTimeout(() => {
+                submitButton.disabled = false;
+                submitButton.textContent = 'Kirim Ucapan';
+            }, 2000);
         });
-    }
+    });
+}
+
+// Muat ucapan saat halaman dibuka
+loadWishes();
+
 
 
     // ==========================================

@@ -2281,6 +2281,25 @@ select:focus {
 }
 
 
+.wish-more-button {
+    display: block;
+    margin: 25px auto 0;
+    padding: 10px 24px;
+    border: 1px solid var(--brown-dark);
+    border-radius: 30px;
+    background: transparent;
+    color: var(--brown-dark);
+    font-family: var(--font-title);
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.wish-more-button:hover {
+    background: var(--brown-dark);
+    color: white;
+}
+
+
 /* ========================================= 
 CLOSING PARALLAX
 ========================================= */ 
